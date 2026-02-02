@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomy Mastery: Brachial, Sacral & Lumbar Plexuses Quiz</title>
+    <style>
+        :root {
+            --primary: #2c5282;
+            --secondary: #3182ce;
+            --accent: #63b3ed;
+            --light: #ebf8ff;
+            --dark: #1a365d;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --brachial-color: #4299e1;
+            --sacral-color: #9f7aea;
+            --lumbar-color: #48bb78;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(44, 82, 130, 0.85), rgba(44, 82, 130, 0.9)), 
+                        url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary), var(--brachial-color));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plexus-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--brachial-color), var(--sacral-color));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .quiz-info {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .info-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .quiz-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .questions-section {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section.visible {
+            display: block;
+        }
+        
+        .question {
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 5px;
+        }
+        
+        .question-number::before {
+            content: "Q";
+            background: linear-gradient(135deg, var(--primary), var(--brachial-color));
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .question-text {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            background: linear-gradient(to right, var(--light), #f7fafc);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .brachial-note {
+            background: linear-gradient(to right, #ebf8ff, #bee3f8);
+            border-left: 5px solid var(--brachial-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sacral-note {
+            background: linear-gradient(to right, #faf5ff, #e9d8fd);
+            border-left: 5px solid var(--sacral-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .lumbar-note {
+            background: linear-gradient(to right, #f0fff4, #c6f6d5);
+            border-left: 5px solid var(--lumbar-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nerve-note {
+            background: linear-gradient(to right, #fffaf0, #feebc8);
+            border-left: 5px solid var(--warning);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .origin-note {
+            background: linear-gradient(to right, #fff5f5, #fed7d7);
+            border-left: 5px solid var(--danger);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 18px 25px;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.08rem;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: attr(data-letter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+            border-right: 2px solid #cbd5e0;
+        }
+        
+        .option-content {
+            margin-left: 45px;
+        }
+        
+        .option:hover {
+            background-color: #f7fafc;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option.selected {
+            background-color: #e6fffa;
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.15);
+        }
+        
+        .option.correct {
+            background-color: #f0fff4;
+            border-color: var(--success);
+            box-shadow: 0 4px 12px rgba(56, 161, 105, 0.15);
+        }
+        
+        .option.incorrect {
+            background-color: #fff5f5;
+            border-color: var(--danger);
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.15);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+        
+        button {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.15rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        button:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--brachial-color), var(--primary));
+            color: white;
+            flex: 2;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #ffffff, #f7fafc);
+            color: var(--dark);
+            flex: 1;
+            border: 2px solid #cbd5e0;
+        }
+        
+        .reset-btn:hover {
+            background: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .results-section {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--brachial-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .score-value {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            gap: 25px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            flex: 1;
+            transition: transform 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .passed .stat-value {
+            color: var(--success);
+            background: linear-gradient(135deg, var(--success), #48bb78);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .failed .stat-value {
+            color: var(--danger);
+            background: linear-gradient(135deg, var(--danger), #fc8181);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .attempted .stat-value {
+            color: var(--secondary);
+            background: linear-gradient(135deg, var(--secondary), #4299e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .answer-bank {
+            margin-top: 50px;
+        }
+        
+        .answer-item {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+        }
+        
+        .answer-item:hover {
+            transform: translateY(-2px);
+        }
+        
+        .answer-correct {
+            color: var(--success);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #f0fff4;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .answer-incorrect {
+            color: var(--danger);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #fff5f5;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--brachial-color), var(--primary));
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 1200px) {
+            .quiz-container {
+                flex-direction: column;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .score-value {
+                font-size: 2.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="plexus-icon">🧠</div>
+            <h1>Anatomy Mastery: Brachial, Sacral & Lumbar Plexuses Quiz</h1>
+            <p class="subtitle">100 Comprehensive Questions Covering Origins, Branches, Functions & Clinical Correlations of All Major Nerve Plexuses</p>
+            <div class="difficulty-badge">ADVANCED NEUROANATOMY</div>
+        </header>
+        
+        <div class="quiz-info">
+            <div class="info-item">
+                <div class="info-value">100</div>
+                <div class="info-label">Questions</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Brachial</div>
+                <div class="info-label">Plexus</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Sacral</div>
+                <div class="info-label">Plexus</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Lumbar</div>
+                <div class="info-label">Plexus</div>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress-bar" style="width: 0%"></div>
+        </div>
+        
+        <div class="quiz-container">
+            <div class="questions-section" id="questions-section">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+            
+            <div class="answer-section" id="answer-section">
+                <h2>Comprehensive Answer Bank</h2>
+                <p>Detailed explanations based on Gray's Anatomy and Netter's Clinical Anatomy</p>
+                <div id="answer-bank">
+                    <!-- Answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="reset-btn" id="reset-btn">Reset Quiz</button>
+            <button class="submit-btn" id="submit-btn">Submit Answers</button>
+        </div>
+        
+        <div class="results-section" id="results-section">
+            <div class="score-display">
+                <h2>Your Plexus Anatomy Knowledge Score</h2>
+                <div class="score-value" id="score-value">0/100</div>
+                <p>Comprehensive Coverage of Brachial, Sacral & Lumbar Plexuses</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box attempted">
+                    <div class="stat-value" id="attempted-value">0</div>
+                    <div class="stat-label">Questions Attempted</div>
+                </div>
+                <div class="stat-box passed">
+                    <div class="stat-value" id="passed-value">0</div>
+                    <div class="stat-label">Questions Passed</div>
+                </div>
+                <div class="stat-box failed">
+                    <div class="stat-value" id="failed-value">0</div>
+                    <div class="stat-label">Questions Failed</div>
+                </div>
+            </div>
+            
+            <div class="answer-bank">
+                <h3>Detailed Explanations</h3>
+                <div id="detailed-answers">
+                    <!-- Detailed answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 100 Comprehensive questions on Brachial, Sacral & Lumbar Plexuses
+        const quizData = [
+            // Questions 1-20: Answer A (Brachial Plexus Basics)
+            {
+                question: "The brachial plexus is formed by the ventral rami of spinal nerves:",
+                options: [
+                    "C5-T1",
+                    "C4-C8",
+                    "C6-T2",
+                    "C3-C7"
+                ],
+                correct: 0,
+                explanation: "The brachial plexus is formed by the ventral rami of spinal nerves C5, C6, C7, C8, and T1. Sometimes it receives contributions from C4 (prefixed) or T2 (postfixed)."
+            },
+            {
+                question: "The roots of the brachial plexus pass between which muscles?",
+                options: [
+                    "Scalenus anterior and medius",
+                    "Sternocleidomastoid and trapezius",
+                    "Pectoralis major and minor",
+                    "Deltoid and pectoralis major"
+                ],
+                correct: 0,
+                explanation: "The roots of the brachial plexus pass between the scalenus anterior and scalenus medius muscles in the posterior triangle of the neck, known as the interscalene groove."
+            },
+            {
+                question: "The three trunks of the brachial plexus are formed by the union of:",
+                options: [
+                    "Roots C5-C6 form superior trunk, C7 forms middle trunk, C8-T1 form inferior trunk",
+                    "Roots C5-C7 form superior trunk, C8 forms middle trunk, T1 forms inferior trunk",
+                    "Roots C5 forms superior trunk, C6-C7 form middle trunk, C8-T1 form inferior trunk",
+                    "All roots combine then divide into trunks"
+                ],
+                correct: 0,
+                explanation: "Superior trunk: C5-C6; Middle trunk: C7; Inferior trunk: C8-T1. This occurs in the posterior triangle of the neck, posterior to the clavicle."
+            },
+            {
+                question: "Each trunk of the brachial plexus divides into:",
+                options: [
+                    "Anterior and posterior divisions",
+                    "Medial and lateral divisions",
+                    "Superficial and deep divisions",
+                    "Superior and inferior divisions"
+                ],
+                correct: 0,
+                explanation: "Each trunk (superior, middle, inferior) divides into an anterior and posterior division behind the clavicle. These divisions recombine to form cords."
+            },
+            {
+                question: "The three cords of the brachial plexus are named according to their relationship to:",
+                options: [
+                    "Axillary artery",
+                    "Subclavian artery",
+                    "Brachial artery",
+                    "Carotid artery"
+                ],
+                correct: 0,
+                explanation: "The cords are named lateral, posterior, and medial based on their relationship to the second part of the axillary artery in the axilla."
+            },
+            {
+                question: "The lateral cord is formed by the union of:",
+                options: [
+                    "Anterior divisions of superior and middle trunks",
+                    "Posterior divisions of all three trunks",
+                    "Anterior division of inferior trunk only",
+                    "All anterior divisions"
+                ],
+                correct: 0,
+                explanation: "The lateral cord is formed by the union of the anterior divisions of the superior and middle trunks (C5-C7)."
+            },
+            {
+                question: "The medial cord is a continuation of the:",
+                options: [
+                    "Anterior division of inferior trunk",
+                    "Posterior division of inferior trunk",
+                    "Anterior division of middle trunk",
+                    "Posterior division of all trunks"
+                ],
+                correct: 0,
+                explanation: "The medial cord is essentially the continuation of the anterior division of the inferior trunk (C8-T1)."
+            },
+            {
+                question: "The posterior cord is formed by the union of:",
+                options: [
+                    "Posterior divisions of all three trunks",
+                    "Anterior divisions of all trunks",
+                    "Posterior divisions of superior and middle trunks only",
+                    "Mixed divisions from all trunks"
+                ],
+                correct: 0,
+                explanation: "The posterior cord is formed by the union of the posterior divisions of all three trunks (superior, middle, and inferior)."
+            },
+            {
+                question: "The musculocutaneous nerve is a terminal branch of the:",
+                options: [
+                    "Lateral cord",
+                    "Medial cord",
+                    "Posterior cord",
+                    "Superior trunk"
+                ],
+                correct: 0,
+                explanation: "The musculocutaneous nerve is a terminal branch of the lateral cord (C5-C7). It supplies coracobrachialis, biceps brachii, and brachialis."
+            },
+            {
+                question: "The axillary nerve is a terminal branch of the:",
+                options: [
+                    "Posterior cord",
+                    "Lateral cord",
+                    "Medial cord",
+                    "Superior trunk"
+                ],
+                correct: 0,
+                explanation: "The axillary nerve is a terminal branch of the posterior cord (C5-C6). It supplies the deltoid and teres minor muscles and skin over the deltoid."
+            },
+            {
+                question: "The radial nerve is a terminal branch of the:",
+                options: [
+                    "Posterior cord",
+                    "Lateral cord",
+                    "Medial cord",
+                    "Middle trunk"
+                ],
+                correct: 0,
+                explanation: "The radial nerve is the largest terminal branch of the posterior cord (C5-T1). It supplies all extensor muscles of the arm and forearm."
+            },
+            {
+                question: "The median nerve is formed by contributions from:",
+                options: [
+                    "Lateral and medial cords",
+                    "Lateral and posterior cords",
+                    "Medial and posterior cords",
+                    "All three cords"
+                ],
+                correct: 0,
+                explanation: "The median nerve is formed by the union of lateral root (from lateral cord) and medial root (from medial cord) anterior to the axillary artery."
+            },
+            {
+                question: "The ulnar nerve is a terminal branch of the:",
+                options: [
+                    "Medial cord",
+                    "Lateral cord",
+                    "Posterior cord",
+                    "Inferior trunk"
+                ],
+                correct: 0,
+                explanation: "The ulnar nerve is a terminal branch of the medial cord (C8-T1, with some C7 fibers). It supplies most intrinsic hand muscles."
+            },
+            {
+                question: "Erb's point refers to the convergence of:",
+                options: [
+                    "C5 and C6 roots",
+                    "C7 and C8 roots",
+                    "All brachial plexus roots",
+                    "Divisions of the brachial plexus"
+                ],
+                correct: 0,
+                explanation: "Erb's point is where C5 and C6 roots converge to form the upper trunk. Injury here causes Erb's palsy (waiter's tip position)."
+            },
+            {
+                question: "Erb-Duchenne palsy results from injury to:",
+                options: [
+                    "Upper trunk (C5-C6)",
+                    "Middle trunk (C7)",
+                    "Lower trunk (C8-T1)",
+                    "All trunks"
+                ],
+                correct: 0,
+                explanation: "Erb-Duchenne palsy involves upper trunk (C5-C6) injury, causing arm adducted, internally rotated, extended at elbow, forearm pronated (waiter's tip)."
+            },
+            {
+                question: "Klumpke's palsy results from injury to:",
+                options: [
+                    "Lower trunk (C8-T1)",
+                    "Upper trunk (C5-C6)",
+                    "Middle trunk (C7)",
+                    "Posterior cord"
+                ],
+                correct: 0,
+                explanation: "Klumpke's palsy involves lower trunk (C8-T1) injury, causing claw hand due to paralysis of intrinsic hand muscles and flexors of wrist/fingers."
+            },
+            {
+                question: "The long thoracic nerve originates from:",
+                options: [
+                    "Roots C5-C7",
+                    "Superior trunk only",
+                    "Posterior cord",
+                    "Medial cord"
+                ],
+                correct: 0,
+                explanation: "The long thoracic nerve (nerve of Bell) arises from roots C5, C6, and C7. It supplies serratus anterior muscle."
+            },
+            {
+                question: "Winged scapula results from injury to:",
+                options: [
+                    "Long thoracic nerve",
+                    "Thoracodorsal nerve",
+                    "Suprascapular nerve",
+                    "Axillary nerve"
+                ],
+                correct: 0,
+                explanation: "Winged scapula occurs when the long thoracic nerve (C5-C7) is injured, paralyzing serratus anterior, which normally holds the scapula against the thoracic wall."
+            },
+            {
+                question: "The suprascapular nerve arises from the:",
+                options: [
+                    "Superior trunk",
+                    "Middle trunk",
+                    "Posterior cord",
+                    "Lateral cord"
+                ],
+                correct: 0,
+                explanation: "The suprascapular nerve arises from the superior trunk (C5-C6). It supplies supraspinatus and infraspinatus muscles."
+            },
+            {
+                question: "Saturday night palsy typically affects:",
+                options: [
+                    "Radial nerve",
+                    "Median nerve",
+                    "Ulnar nerve",
+                    "Musculocutaneous nerve"
+                ],
+                correct: 0,
+                explanation: "Saturday night palsy (honeymoon palsy) affects the radial nerve in the spiral groove of humerus, causing wrist drop and loss of triceps reflex."
+
+            },
+
+            // Questions 21-50: Answer B (Sacral Plexus)
+            {
+                question: "The sacral plexus is formed by the ventral rami of:",
+                options: [
+                    "L4-S3",
+                    "L4-S4",
+                    "L5-S3",
+                    "S1-S4"
+                ],
+                correct: 1,
+                explanation: "The sacral plexus is formed by the ventral rami of spinal nerves L4, L5, S1, S2, S3, and part of S4. It also receives a contribution from L4 via the lumbosacral trunk."
+            },
+            {
+                question: "The lumbosacral trunk connects:",
+                options: [
+                    "Lumbar plexus to sacral plexus",
+                    "Sacral plexus to coccygeal plexus",
+                    "Brachial plexus to lumbar plexus",
+                    "Cervical plexus to brachial plexus"
+                ],
+                correct: 1,
+                explanation: "The lumbosacral trunk carries fibers from L4 (and sometimes L5) to join the sacral plexus, connecting the lumbar and sacral plexuses."
+            },
+            {
+                question: "The largest nerve in the human body is the:",
+                options: [
+                    "Sciatic nerve",
+                    "Femoral nerve",
+                    "Obturator nerve",
+                    "Pudendal nerve"
+                ],
+                correct: 1,
+                explanation: "The sciatic nerve is the largest nerve in the human body, approximately 2 cm wide at its origin. It is actually two nerves (tibial and common peroneal) bound together."
+            },
+            {
+                question: "The sciatic nerve is formed by the ventral rami of:",
+                options: [
+                    "L4-S3",
+                    "L4-S2",
+                    "L5-S3",
+                    "S1-S3"
+                ],
+                correct: 1,
+                explanation: "The sciatic nerve is formed by the ventral rami of L4, L5, S1, S2, and S3. It exits the pelvis through the greater sciatic foramen."
+            },
+            {
+                question: "The sciatic nerve typically exits the pelvis through:",
+                options: [
+                    "Greater sciatic foramen",
+                    "Lesser sciatic foramen",
+                    "Obturator foramen",
+                    "Inguinal canal"
+                ],
+                correct: 1,
+                explanation: "The sciatic nerve exits the pelvis through the greater sciatic foramen, usually inferior to the piriformis muscle."
+            },
+            {
+                question: "Piriformis syndrome involves compression of the:",
+                options: [
+                    "Sciatic nerve",
+                    "Pudendal nerve",
+                    "Superior gluteal nerve",
+                    "Inferior gluteal nerve"
+                ],
+                correct: 1,
+                explanation: "Piriformis syndrome occurs when the sciatic nerve is compressed or irritated by the piriformis muscle, causing pain, tingling, and numbness in the buttock and along the nerve."
+            },
+            {
+                question: "The tibial nerve is the larger division of the:",
+                options: [
+                    "Sciatic nerve",
+                    "Femoral nerve",
+                    "Obturator nerve",
+                    "Pudendal nerve"
+                ],
+                correct: 1,
+                explanation: "The tibial nerve is the larger, medial division of the sciatic nerve. It contains fibers from the anterior divisions of the sacral plexus (L4-S3)."
+            },
+            {
+                question: "The common peroneal (fibular) nerve is the smaller division of the:",
+                options: [
+                    "Sciatic nerve",
+                    "Femoral nerve",
+                    "Obturator nerve",
+                    "Sacral plexus directly"
+                ],
+                correct: 1,
+                explanation: "The common peroneal nerve is the smaller, lateral division of the sciatic nerve. It contains fibers from the posterior divisions of the sacral plexus (L4-S2)."
+            },
+            {
+                question: "Foot drop is typically caused by injury to the:",
+                options: [
+                    "Common peroneal nerve",
+                    "Tibial nerve",
+                    "Femoral nerve",
+                    "Obturator nerve"
+                ],
+                correct: 1,
+                explanation: "Foot drop (inability to dorsiflex the foot) is typically caused by common peroneal nerve injury, often at the fibular neck where it is superficial."
+            },
+            {
+                question: "The superior gluteal nerve arises from:",
+                options: [
+                    "L4-S1",
+                    "L5-S1",
+                    "L4-S2",
+                    "S1-S3"
+                ],
+                correct: 1,
+                explanation: "The superior gluteal nerve arises from the sacral plexus (L4, L5, S1). It supplies gluteus medius, gluteus minimus, and tensor fasciae latae."
+            },
+            {
+                question: "Trendelenburg's sign indicates injury to the:",
+                options: [
+                    "Superior gluteal nerve",
+                    "Inferior gluteal nerve",
+                    "Sciatic nerve",
+                    "Pudendal nerve"
+                ],
+                correct: 1,
+                explanation: "Trendelenburg's sign (pelvis drops on unsupported side during walking) indicates superior gluteal nerve injury or gluteus medius/minimus weakness."
+            },
+            {
+                question: "The inferior gluteal nerve supplies:",
+                options: [
+                    "Gluteus maximus",
+                    "Gluteus medius and minimus",
+                    "Tensor fasciae latae",
+                    "Piriformis"
+                ],
+                correct: 1,
+                explanation: "The inferior gluteal nerve (L5-S2) supplies only the gluteus maximus muscle, the main hip extensor."
+            },
+            {
+                question: "The pudendal nerve arises from:",
+                options: [
+                    "S2-S4",
+                    "S1-S3",
+                    "L5-S2",
+                    "S3-S5"
+                ],
+                correct: 1,
+                explanation: "The pudendal nerve arises from the sacral plexus (S2-S4). It supplies the perineum, external genitalia, and anal region."
+            },
+            {
+                question: "The nerve to obturator internus supplies:",
+                options: [
+                    "Obturator internus and superior gemellus",
+                    "Obturator externus only",
+                    "Quadratus femoris and inferior gemellus",
+                    "Piriformis only"
+                ],
+                correct: 1,
+                explanation: "The nerve to obturator internus (L5-S2) supplies both obturator internus and superior gemellus muscles."
+            },
+            {
+                question: "The nerve to quadratus femoris supplies:",
+                options: [
+                    "Quadratus femoris and inferior gemellus",
+                    "Obturator internus and superior gemellus",
+                    "Gluteus maximus only",
+                    "All hip rotators"
+                ],
+                correct: 1,
+                explanation: "The nerve to quadratus femoris (L4-S1) supplies quadratus femoris and inferior gemellus muscles."
+            },
+            {
+                question: "The posterior femoral cutaneous nerve arises from:",
+                options: [
+                    "S1-S3",
+                    "L4-S2",
+                    "L5-S3",
+                    "S2-S4"
+                ],
+                correct: 1,
+                explanation: "The posterior femoral cutaneous nerve (S1-S3) supplies skin of the buttock, posterior thigh, popliteal fossa, and upper calf."
+            },
+            {
+                question: "The sacral plexus gives rise to all EXCEPT:",
+                options: [
+                    "Femoral nerve",
+                    "Sciatic nerve",
+                    "Pudendal nerve",
+                    "Superior gluteal nerve"
+                ],
+                correct: 1,
+                explanation: "The femoral nerve arises from the lumbar plexus (L2-L4), not the sacral plexus. All others are branches of the sacral plexus."
+            },
+            {
+                question: "Alcock's canal (pudendal canal) transmits the:",
+                options: [
+                    "Pudendal nerve",
+                    "Sciatic nerve",
+                    "Obturator nerve",
+                    "Femoral nerve"
+                ],
+                correct: 1,
+                explanation: "Alcock's canal (pudendal canal) in the obturator fascia transmits the pudendal nerve, internal pudendal vessels, and nerve to obturator internus."
+            },
+            {
+                question: "The tibial nerve gives off the:",
+                options: [
+                    "Medial and lateral plantar nerves",
+                    "Common peroneal nerve",
+                    "Deep peroneal nerve",
+                    "Superficial peroneal nerve"
+                ],
+                correct: 1,
+                explanation: "The tibial nerve divides into medial and lateral plantar nerves under the flexor retinaculum, supplying the sole of the foot."
+            },
+            {
+                question: "The sural nerve is formed by union of:",
+                options: [
+                    "Medial sural cutaneous (tibial) and lateral sural cutaneous (common peroneal)",
+                    "Saphenous and superficial peroneal nerves",
+                    "Medial and lateral plantar nerves",
+                    "Tibial and common peroneal nerves directly"
+                ],
+                correct: 1,
+                explanation: "The sural nerve is formed by union of the medial sural cutaneous nerve (from tibial nerve) and the lateral sural cutaneous nerve (from common peroneal nerve)."
+            },
+            {
+                question: "The sacral plexus lies on the anterior surface of:",
+                options: [
+                    "Piriformis muscle",
+                    "Gluteus maximus",
+                    "Obturator internus",
+                    "Quadratus femoris"
+                ],
+                correct: 1,
+                explanation: "The sacral plexus lies on the anterior surface of the piriformis muscle in the pelvis, posterior to the internal iliac vessels."
+            },
+            {
+                question: "The superior gluteal nerve exits the pelvis through the greater sciatic foramen:",
+                options: [
+                    "Above piriformis",
+                    "Below piriformis",
+                    "Through piriformis",
+                    "With sciatic nerve"
+                ],
+                correct: 1,
+                explanation: "The superior gluteal nerve exits the pelvis through the greater sciatic foramen above the piriformis muscle, accompanied by the superior gluteal vessels."
+            },
+            {
+                question: "The inferior gluteal nerve exits the pelvis through the greater sciatic foramen:",
+                options: [
+                    "Below piriformis",
+                    "Above piriformis",
+                    "Through piriformis",
+                    "With pudendal nerve"
+                ],
+                correct: 1,
+                explanation: "The inferior gluteal nerve exits the pelvis through the greater sciatic foramen below the piriformis muscle, with the inferior gluteal vessels."
+            },
+            {
+                question: "The pudendal nerve exits the pelvis through the greater sciatic foramen and re-enters through the:",
+                options: [
+                    "Lesser sciatic foramen",
+                    "Obturator foramen",
+                    "Inguinal canal",
+                    "Ischiorectal fossa"
+                ],
+                correct: 1,
+                explanation: "The pudendal nerve exits through the greater sciatic foramen, hooks around the ischial spine/sacrotuberous ligament, and re-enters through the lesser sciatic foramen."
+            },
+            {
+                question: "The nerve to piriformis arises directly from:",
+                options: [
+                    "S1-S2",
+                    "L5-S1",
+                    "S2-S3",
+                    "L4-L5"
+                ],
+                correct: 1,
+                explanation: "The nerve to piriformis arises directly from the sacral plexus (S1-S2) and supplies the piriformis muscle."
+            },
+            {
+                question: "The perforating cutaneous nerve arises from:",
+                options: [
+                    "S2-S3",
+                    "S1-S2",
+                    "L5-S1",
+                    "S3-S4"
+                ],
+                correct: 1,
+                explanation: "The perforating cutaneous nerve (S2-S3) pierces the sacrotuberous ligament to supply skin over the medial inferior buttock."
+            },
+            {
+                question: "The pelvic splanchnic nerves arise from:",
+                options: [
+                    "S2-S4",
+                    "L1-L2",
+                    "T10-L2",
+                    "S1-S3"
+                ],
+                correct: 1,
+                explanation: "The pelvic splanchnic nerves (nervi erigentes) arise from S2-S4 and provide parasympathetic innervation to pelvic organs and distal colon."
+            },
+            {
+                question: "The coccygeal plexus is formed by the ventral rami of:",
+                options: [
+                    "S4, S5, and coccygeal nerve",
+                    "S3-S5 only",
+                    "S5 and coccygeal nerve only",
+                    "All sacral nerves"
+                ],
+                correct: 1,
+                explanation: "The coccygeal plexus is formed by the ventral rami of S4, S5, and the coccygeal nerve. It supplies skin over the coccyx."
+            },
+            {
+                question: "The anococcygeal nerves arise from the:",
+                options: [
+                    "Coccygeal plexus",
+                    "Sacral plexus",
+                    "Lumbar plexus",
+                    "Pudendal nerve"
+                ],
+                correct: 1,
+                explanation: "The anococcygeal nerves arise from the coccygeal plexus (S4-Co1) and supply skin between the anus and coccyx."
+            },
+            {
+                question: "The sacral plexus provides innervation to:",
+                options: [
+                    "Buttocks, posterior thigh, leg and foot",
+                    "Anterior thigh and medial leg",
+                    "Abdominal wall only",
+                    "Upper limb muscles"
+                ],
+                correct: 1,
+                explanation: "The sacral plexus innervates the buttocks, posterior thigh, leg, and foot, as well as pelvic structures and perineum."
+
+            },
+
+            // Questions 51-60: Answer D (Lumbar Plexus)
+            {
+                question: "The lumbar plexus is formed by the ventral rami of:",
+                options: [
+                    "T12-L4",
+                    "L1-L3",
+                    "L2-L5",
+                    "L1-L4"
+                ],
+                correct: 3,
+                explanation: "The lumbar plexus is formed by the ventral rami of spinal nerves L1-L4, with contribution from T12 (subcostal nerve) in some individuals."
+            },
+            {
+                question: "The lumbar plexus is located within the:",
+                options: [
+                    "Substance of psoas major muscle",
+                    "Anterior to quadratus lumborum",
+                    "Posterior to kidney",
+                    "Within iliacus muscle"
+                ],
+                correct: 3,
+                explanation: "The lumbar plexus is embedded within the substance of the psoas major muscle, anterior to the transverse processes of the lumbar vertebrae."
+            },
+            {
+                question: "The largest branch of the lumbar plexus is the:",
+                options: [
+                    "Femoral nerve",
+                    "Obturator nerve",
+                    "Ilioinguinal nerve",
+                    "Genitofemoral nerve"
+                ],
+                correct: 3,
+                explanation: "The femoral nerve is the largest branch of the lumbar plexus (L2-L4). It supplies the anterior thigh muscles and skin of anterior thigh and medial leg."
+            },
+            {
+                question: "The femoral nerve arises from the posterior divisions of:",
+                options: [
+                    "L2-L4",
+                    "L1-L3",
+                    "L3-L5",
+                    "L4-S1"
+                ],
+                correct: 3,
+                explanation: "The femoral nerve arises from the posterior divisions of L2, L3, and L4. It emerges from the lateral border of psoas major."
+            },
+            {
+                question: "The obturator nerve arises from the anterior divisions of:",
+                options: [
+                    "L2-L4",
+                    "L1-L3",
+                    "L3-L5",
+                    "L4-S1"
+                ],
+                correct: 3,
+                explanation: "The obturator nerve arises from the anterior divisions of L2, L3, and L4. It emerges from the medial border of psoas major."
+            },
+            {
+                question: "The obturator nerve passes through the:",
+                options: [
+                    "Obturator foramen",
+                    "Greater sciatic foramen",
+                    "Inguinal canal",
+                    "Femoral canal"
+                ],
+                correct: 3,
+                explanation: "The obturator nerve passes through the obturator foramen to enter the medial thigh, supplying the adductor muscles and skin of medial thigh."
+            },
+            {
+                question: "The lateral femoral cutaneous nerve arises from:",
+                options: [
+                    "L2-L3",
+                    "L1-L2",
+                    "L3-L4",
+                    "L4-L5"
+                ],
+                correct: 3,
+                explanation: "The lateral femoral cutaneous nerve (L2-L3) supplies skin on the lateral aspect of the thigh. Compression causes meralgia paresthetica."
+            },
+            {
+                question: "Meralgia paresthetica involves compression of the:",
+                options: [
+                    "Lateral femoral cutaneous nerve",
+                    "Femoral nerve",
+                    "Obturator nerve",
+                    "Genitofemoral nerve"
+                ],
+                correct: 3,
+                explanation: "Meralgia paresthetica involves compression of the lateral femoral cutaneous nerve as it passes under the inguinal ligament, causing numbness and pain in lateral thigh."
+            },
+            {
+                question: "The genitofemoral nerve arises from:",
+                options: [
+                    "L1-L2",
+                    "L2-L3",
+                    "L3-L4",
+                    "L4-L5"
+                ],
+                correct: 3,
+                explanation: "The genitofemoral nerve (L1-L2) pierces psoas major and divides into genital (cremasteric reflex) and femoral branches."
+            },
+            {
+                question: "The iliohypogastric nerve arises from:",
+                options: [
+                    "T12-L1",
+                    "L1-L2",
+                    "L2-L3",
+                    "L3-L4"
+                ],
+                correct: 3,
+                explanation: "The iliohypogastric nerve (T12-L1) supplies skin over the lateral gluteal region and hypogastric region, and muscles of the anterior abdominal wall."
+
+            },
+
+            // Questions 61-79: Answer A (Clinical Correlations & Details)
+            {
+                question: "Wrist drop results from injury to the:",
+                options: [
+                    "Radial nerve",
+                    "Median nerve",
+                    "Ulnar nerve",
+                    "Musculocutaneous nerve"
+                ],
+                correct: 0,
+                explanation: "Wrist drop results from radial nerve injury, paralyzing extensors of the wrist and fingers. The wrist flexes due to unopposed flexor action."
+            },
+            {
+                question: "Claw hand deformity results from injury to the:",
+                options: [
+                    "Ulnar nerve",
+                    "Median nerve",
+                    "Radial nerve",
+                    "Musculocutaneous nerve"
+                ],
+                correct: 0,
+                explanation: "Claw hand (main en griffe) results from ulnar nerve injury, causing hyperextension at MCP joints and flexion at IP joints due to intrinsic muscle paralysis."
+            },
+            {
+                question: "Ape hand deformity results from injury to the:",
+                options: [
+                    "Median nerve",
+                    "Ulnar nerve",
+                    "Radial nerve",
+                    "Axillary nerve"
+                ],
+                correct: 0,
+                explanation: "Ape hand results from median nerve injury, causing thenar eminence atrophy and inability to oppose the thumb, which lies in the same plane as other fingers."
+            },
+            {
+                question: "Saturday night palsy typically affects the radial nerve at the:",
+                options: [
+                    "Spiral groove of humerus",
+                    "Axilla",
+                    "Elbow",
+                    "Wrist"
+                ],
+                correct: 0,
+                explanation: "Saturday night palsy compresses the radial nerve in the spiral groove of the humerus, often from sleeping with arm draped over a chair or partner's head."
+            },
+            {
+                question: "Carpal tunnel syndrome involves compression of the:",
+                options: [
+                    "Median nerve",
+                    "Ulnar nerve",
+                    "Radial nerve",
+                    "Musculocutaneous nerve"
+                ],
+                correct: 0,
+                explanation: "Carpal tunnel syndrome involves compression of the median nerve under the flexor retinaculum at the wrist, causing pain, numbness, and weakness in the hand."
+            },
+            {
+                question: "Cubital tunnel syndrome involves compression of the:",
+                options: [
+                    "Ulnar nerve",
+                    "Median nerve",
+                    "Radial nerve",
+                    "Musculocutaneous nerve"
+                ],
+                correct: 0,
+                explanation: "Cubital tunnel syndrome involves compression of the ulnar nerve at the elbow, in the cubital tunnel behind the medial epicondyle."
+            },
+            {
+                question: "The brachial plexus is most vulnerable to traction injuries during:",
+                options: [
+                    "Childbirth (obstetric brachial plexus injury)",
+                    "Sleeping positions",
+                    "Weight lifting",
+                    "Sitting for long periods"
+                ],
+                correct: 0,
+                explanation: "The brachial plexus is vulnerable during childbirth, especially with shoulder dystocia, causing obstetric brachial plexus palsy (Erb's or Klumpke's)."
+            },
+            {
+                question: "Horner's syndrome may accompany brachial plexus injury when:",
+                options: [
+                    "T1 root is avulsed",
+                    "C5 root is injured",
+                    "Middle trunk is compressed",
+                    "Lateral cord is damaged"
+                ],
+                correct: 0,
+                explanation: "Horner's syndrome (ptosis, miosis, anhidrosis) occurs with lower trunk (C8-T1) injuries because sympathetic fibers from T1 are disrupted."
+            },
+            {
+                question: "The prefixed brachial plexus receives contribution from:",
+                options: [
+                    "C4",
+                    "T2",
+                    "C3",
+                    "T3"
+                ],
+                correct: 0,
+                explanation: "A prefixed brachial plexus receives significant contribution from C4 and minimal from T1. A postfixed plexus receives contribution from T2."
+            },
+            {
+                question: "The brachial plexus passes between the clavicle and:",
+                options: [
+                    "First rib",
+                    "Second rib",
+                    "Scapula",
+                    "Sternum"
+                ],
+                correct: 0,
+                explanation: "The brachial plexus passes between the clavicle and first rib, where it can be compressed in thoracic outlet syndrome."
+            },
+            {
+                question: "Thoracic outlet syndrome can involve compression of:",
+                options: [
+                    "Lower trunk of brachial plexus",
+                    "Upper trunk of brachial plexus",
+                    "Middle trunk only",
+                    "All trunks equally"
+                ],
+                correct: 0,
+                explanation: "Thoracic outlet syndrome often compresses the lower trunk (C8-T1) between the clavicle and first rib, causing ulnar distribution symptoms."
+            },
+            {
+                question: "The brachial plexus is organized using the mnemonic:",
+                options: [
+                    "Robert Taylor Drinks Cold Beer",
+                    "Some Say Marry Money But My Brother Says Big Brains Matter More",
+                    "On Old Olympus Towering Tops A Finn And German Viewed Some Hops",
+                    "All Physicians Take Money"
+                ],
+                correct: 0,
+                explanation: "'Robert Taylor Drinks Cold Beer' remembers: Roots, Trunks, Divisions, Cords, Branches - the organization of the brachial plexus."
+            },
+            {
+                question: "The cords of the brachial plexus give off branches in the:",
+                options: [
+                    "Axilla",
+                    "Neck",
+                    "Arm",
+                    "Forearm"
+                ],
+                correct: 0,
+                explanation: "The cords are named and give off branches in the axilla, surrounding the axillary artery. The branches then continue into the arm."
+            },
+            {
+                question: "The brachial plexus provides innervation to:",
+                options: [
+                    "Upper limb and shoulder girdle",
+                    "Lower limb only",
+                    "Abdominal wall",
+                    "Diaphragm"
+                ],
+                correct: 0,
+                explanation: "The brachial plexus provides motor and sensory innervation to the upper limb, shoulder girdle, and some chest wall muscles (pectoralis, serratus anterior, latissimus dorsi)."
+            },
+            {
+                question: "The lateral pectoral nerve arises from the:",
+                options: [
+                    "Lateral cord",
+                    "Medial cord",
+                    "Posterior cord",
+                    "Superior trunk"
+                ],
+                correct: 0,
+                explanation: "The lateral pectoral nerve arises from the lateral cord (C5-C7) and supplies pectoralis major (clavicular head) and communicates with medial pectoral nerve."
+            },
+            {
+                question: "The medial pectoral nerve arises from the:",
+                options: [
+                    "Medial cord",
+                    "Lateral cord",
+                    "Posterior cord",
+                    "Inferior trunk"
+                ],
+                correct: 0,
+                explanation: "The medial pectoral nerve arises from the medial cord (C8-T1) and supplies pectoralis minor and sternocostal head of pectoralis major."
+            },
+            {
+                question: "The thoracodorsal nerve arises from the:",
+                options: [
+                    "Posterior cord",
+                    "Lateral cord",
+                    "Medial cord",
+                    "Middle trunk"
+                ],
+                correct: 0,
+                explanation: "The thoracodorsal nerve (C6-C8) arises from the posterior cord and supplies latissimus dorsi muscle."
+            },
+            {
+                question: "The upper and lower subscapular nerves arise from the:",
+                options: [
+                    "Posterior cord",
+                    "Lateral cord",
+                    "Medial cord",
+                    "Superior trunk"
+                ],
+                correct: 0,
+                explanation: "Both upper (C5-C6) and lower (C5-C6) subscapular nerves arise from the posterior cord and supply subscapularis and teres major muscles."
+            },
+            {
+                question: "The medial brachial cutaneous nerve arises from the:",
+                options: [
+                    "Medial cord",
+                    "Lateral cord",
+                    "Posterior cord",
+                    "Inferior trunk"
+                ],
+                correct: 0,
+                explanation: "The medial brachial cutaneous nerve (C8-T1) arises from the medial cord and supplies skin on the medial side of the arm."
+
+            },
+
+            // Questions 80-100: Answer C (Mixed & Advanced Topics)
+            {
+                question: "The ansa cervicalis is formed by branches from:",
+                options: [
+                    "Cervical plexus (C1-C3)",
+                    "Brachial plexus (C5-T1)",
+                    "Both cervical and brachial plexuses",
+                    "Vagus nerve only"
+                ],
+                correct: 2,
+                explanation: "The ansa cervicalis is formed by descendens hypoglossi (C1 via hypoglossal) and descendens cervicalis (C2-C3), innervating infrahyoid muscles."
+            },
+            {
+                question: "The phrenic nerve arises from:",
+                options: [
+                    "C3-C5",
+                    "C5-C7",
+                    "Cervical and brachial plexuses",
+                    "Vagus nerve only"
+                ],
+                correct: 2,
+                explanation: "The phrenic nerve arises from C3, C4, and C5 (mainly C4). 'C3, C4, C5 keep the diaphragm alive.' It descends through thorax to innervate diaphragm."
+            },
+            {
+                question: "The cervical plexus is formed by the ventral rami of:",
+                options: [
+                    "C1-C4",
+                    "C2-C5",
+                    "C3-C6",
+                    "C4-C7"
+                ],
+                correct: 2,
+                explanation: "The cervical plexus is formed by the ventral rami of C1-C4. It supplies skin of neck, shoulder, and diaphragm via phrenic nerve."
+            },
+            {
+                question: "The great auricular nerve arises from the cervical plexus and supplies:",
+                options: [
+                    "Skin over parotid gland and posterior auricle",
+                    "Tongue muscles",
+                    "Thyroid gland",
+                    "Vocal cords"
+                ],
+                correct: 2,
+                explanation: "The great auricular nerve (C2-C3) supplies skin over the parotid gland, mastoid process, and both surfaces of the auricle."
+            },
+            {
+                question: "The lesser occipital nerve arises from the cervical plexus and supplies:",
+                options: [
+                    "Skin of scalp behind auricle",
+                    "Occipital lobe of brain",
+                    "Back of neck muscles",
+                    "Trapezius muscle"
+                ],
+                correct: 2,
+                explanation: "The lesser occipital nerve (C2) supplies skin of the scalp behind the auricle and the superior part of the auricle's medial surface."
+            },
+            {
+                question: "The transverse cervical nerve arises from the cervical plexus and supplies:",
+                options: [
+                    "Anterior triangle of neck",
+                    "Posterior triangle of neck",
+                    "Both anterior and posterior triangles",
+                    "Supraclavicular region only"
+                ],
+                correct: 2,
+                explanation: "The transverse cervical nerve (C2-C3) supplies skin over the anterior triangle of the neck, from midline to anterior border of sternocleidomastoid."
+            },
+            {
+                question: "The supraclavicular nerves arise from the cervical plexus and supply:",
+                options: [
+                    "Skin over shoulder and upper chest",
+                    "Clavicle and acromion",
+                    "Deltoid muscle only",
+                    "Pectoralis major"
+                ],
+                correct: 2,
+                explanation: "The supraclavicular nerves (C3-C4) supply skin over the shoulder and upper part of the chest, down to the second rib."
+            },
+            {
+                question: "The brachial plexus communicates with the sympathetic trunk via:",
+                options: [
+                    "Gray rami communicantes",
+                    "White rami communicantes",
+                    "Both gray and white rami",
+                    "Sympathetic chain ganglia directly"
+                ],
+                correct: 2,
+                explanation: "The brachial plexus receives postganglionic sympathetic fibers via gray rami communicantes from the middle and inferior cervical ganglia and T1 ganglion."
+            },
+            {
+                question: "The lumbosacral plexus as a whole innervates:",
+                options: [
+                    "Lower limb and pelvic structures",
+                    "Upper limb only",
+                    "Abdominal wall only",
+                    "Diaphragm and intercostals"
+                ],
+                correct: 2,
+                explanation: "The lumbosacral plexus (lumbar + sacral plexuses) provides innervation to the lower limb, pelvic structures, and perineum."
+            },
+            {
+                question: "The autonomic fibers in the brachial plexus are primarily:",
+                options: [
+                    "Sympathetic vasomotor and sudomotor",
+                    "Parasympathetic to sweat glands",
+                    "Both sympathetic and parasympathetic",
+                    "Enteric nervous system fibers"
+                ],
+                correct: 2,
+                explanation: "The brachial plexus carries sympathetic fibers for vasoconstriction, sweating (sudomotor), and piloerection, but no parasympathetic fibers to the limbs."
+            },
+            {
+                question: "The prefixed lumbar plexus receives contribution from:",
+                options: [
+                    "T12",
+                    "L5",
+                    "Both T12 and L5",
+                    "S1"
+                ],
+                correct: 2,
+                explanation: "A prefixed lumbar plexus receives more contribution from T12 and less from L4. A postfixed plexus receives more from L5 and less from T12."
+            },
+            {
+                question: "The subcostal nerve is the ventral ramus of:",
+                options: [
+                    "T12",
+                    "L1",
+                    "Both T12 and L1",
+                    "T11"
+                ],
+                correct: 2,
+                explanation: "The subcostal nerve is the ventral ramus of T12. It runs along the inferior border of the 12th rib and supplies abdominal wall muscles and skin."
+            },
+            {
+                question: "The ilioinguinal and iliohypogastric nerves both arise from:",
+                options: [
+                    "L1",
+                    "T12-L1",
+                    "L1 with contribution from T12",
+                    "L2 only"
+                ],
+                correct: 2,
+                explanation: "The ilioinguinal and iliohypogastric nerves both arise from L1, with iliohypogastric often receiving contribution from T12."
+            },
+            {
+                question: "The genitofemoral nerve divides into:",
+                options: [
+                    "Genital and femoral branches",
+                    "Ilioinguinal and iliohypogastric branches",
+                    "Both A and additional cutaneous branches",
+                    "Multiple muscular branches"
+                ],
+                correct: 2,
+                explanation: "The genitofemoral nerve divides into genital branch (to cremaster muscle and scrotal/labial skin) and femoral branch (to skin over femoral triangle)."
+            },
+            {
+                question: "The femoral nerve gives off the saphenous nerve which supplies:",
+                options: [
+                    "Skin of medial leg and foot",
+                    "Quadriceps muscles",
+                    "Both skin and some muscles",
+                    "Knee joint only"
+                ],
+                correct: 2,
+                explanation: "The saphenous nerve is the terminal cutaneous branch of the femoral nerve, supplying skin on the medial side of the leg and foot, and giving articular branches to the knee."
+            },
+            {
+                question: "The lumbar plexus gives rise to nerves that supply:",
+                options: [
+                    "Anterior and medial thigh",
+                    "Posterior thigh and leg",
+                    "Both anterior/medial thigh and abdominal wall",
+                    "Gluteal region only"
+                ],
+                correct: 2,
+                explanation: "The lumbar plexus supplies the anterior and medial thigh (via femoral and obturator nerves) and the abdominal wall (via iliohypogastric, ilioinguinal, and genitofemoral nerves)."
+            },
+            {
+                question: "The sacral plexus gives rise to nerves that supply:",
+                options: [
+                    "Buttocks and posterior thigh",
+                    "Leg and foot",
+                    "Both buttocks/posterior thigh and leg/foot",
+                    "Anterior thigh only"
+                ],
+                correct: 2,
+                explanation: "The sacral plexus supplies the buttocks and posterior thigh (via gluteal and posterior femoral cutaneous nerves) and the leg and foot (via sciatic and its branches)."
+            },
+            {
+                question: "The brachial plexus injury called 'stinger' or 'burner' typically affects:",
+                options: [
+                    "Upper trunk (C5-C6)",
+                    "Lower trunk (C8-T1)",
+                    "Either upper or lower trunk depending on mechanism",
+                    "Middle trunk only"
+                ],
+                correct: 2,
+                explanation: "'Stinger' or 'burner' injuries in contact sports can affect either upper trunk (from shoulder depression and neck lateral flexion) or lower trunk (from arm traction)."
+            },
+            {
+                question: "The brachial plexus passes through the cervicoaxillary canal, bounded by:",
+                options: [
+                    "Vertebrae, first rib, and clavicle",
+                    "Scapula and humerus",
+                    "Both A with addition of sternum",
+                    "Cervical vertebrae only"
+                ],
+                correct: 2,
+                explanation: "The cervicoaxillary canal is bounded by vertebrae (cervical and first thoracic), first rib, and clavicle. The brachial plexus and subclavian artery pass through it."
+            },
+            {
+                question: "The prefixed and postfixed variations occur in approximately:",
+                options: [
+                    "10-20% of population",
+                    "30-40% of population",
+                    "About 50% of population combined",
+                    "Less than 5% of population"
+                ],
+                correct: 2,
+                explanation: "Prefixed (C4 contribution) occurs in about 10% of people, postfixed (T2 contribution) in about 5%, making variations present in approximately 15% of population combined."
+
+            }
+        ];
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initialize the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionsSection = document.getElementById('questions-section');
+            const answerSection = document.getElementById('answer-section');
+            const answerBank = document.getElementById('answer-bank');
+            const submitBtn = document.getElementById('submit-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultsSection = document.getElementById('results-section');
+            const scoreValue = document.getElementById('score-value');
+            const attemptedValue = document.getElementById('attempted-value');
+            const passedValue = document.getElementById('passed-value');
+            const failedValue = document.getElementById('failed-value');
+            const detailedAnswers = document.getElementById('detailed-answers');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let userAnswers = Array(quizData.length).fill(null);
+            
+            // Create question elements with shuffled answer options
+            quizData.forEach((questionData, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                // Shuffle the options but remember correct answer position
+                const optionsWithIndices = questionData.options.map((option, i) => ({ option, originalIndex: i }));
+                const shuffledOptions = shuffleArray([...optionsWithIndices]);
+                const correctAnswerNewIndex = shuffledOptions.findIndex(item => item.originalIndex === questionData.correct);
+                
+                // Store the new correct index in the question data
+                questionData.shuffledCorrect = correctAnswerNewIndex;
+                
+                // Add category-specific notes based on question range
+                let categoryNote = '';
+                if (index < 20) { // Brachial plexus basics
+                    categoryNote = `<div class="brachial-note">Brachial Plexus Basics: This question covers the formation, organization, and major branches of the brachial plexus.</div>`;
+                } else if (index < 50) { // Sacral plexus
+                    categoryNote = `<div class="sacral-note">Sacral Plexus: This question covers the formation, branches, and functions of the sacral plexus and sciatic nerve.</div>`;
+                } else if (index < 60) { // Lumbar plexus
+                    categoryNote = `<div class="lumbar-note">Lumbar Plexus: This question covers the formation, branches, and clinical significance of the lumbar plexus.</div>`;
+                } else if (index < 79) { // Clinical correlations
+                    categoryNote = `<div class="nerve-note">Clinical Correlations: This question covers nerve injuries, clinical syndromes, and diagnostic signs related to plexus injuries.</div>`;
+                } else { // Mixed and advanced topics
+                    categoryNote = `<div class="origin-note">Mixed & Advanced Topics: This question covers cervical plexus, variations, autonomic components, and complex clinical scenarios.</div>`;
+                }
+                
+                questionElement.innerHTML = `
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${questionData.question}</div>
+                    ${categoryNote}
+                    <div class="options">
+                        ${shuffledOptions.map((item, optionIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optionIndex}" data-original="${item.originalIndex}" data-letter="${String.fromCharCode(65 + optionIndex)}">
+                                <div class="option-content">${item.option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                questionsSection.appendChild(questionElement);
+                
+                // Create answer element for answer bank
+                const answerElement = document.createElement('div');
+                answerElement.className = 'answer-item';
+                answerElement.innerHTML = `
+                    <strong>${index + 1}. ${questionData.question}</strong><br>
+                    <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span>
+                `;
+                answerBank.appendChild(answerElement);
+            });
+            
+            // Update progress bar
+            function updateProgress() {
+                const answered = userAnswers.filter(answer => answer !== null).length;
+                const progress = (answered / quizData.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // Remove selected class from all options in this question
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+                    questionOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store user's answer
+                    userAnswers[questionIndex] = optionIndex;
+                    
+                    // Update progress
+                    updateProgress();
+                });
+            });
+            
+            // Submit button event listener
+            submitBtn.addEventListener('click', function() {
+                let score = 0;
+                let attempted = 0;
+                let passed = 0;
+                let failed = 0;
+                
+                // Clear previous detailed answers
+                detailedAnswers.innerHTML = '';
+                
+                // Evaluate answers
+                quizData.forEach((questionData, index) => {
+                    const userAnswer = userAnswers[index];
+                    const correctAnswer = questionData.shuffledCorrect;
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${index}"]`);
+                    
+                    if (userAnswer !== null) {
+                        attempted++;
+                        
+                        // Mark correct/incorrect answers
+                        questionOptions.forEach((option, optionIndex) => {
+                            if (optionIndex === correctAnswer) {
+                                option.classList.add('correct');
+                            } else if (optionIndex === userAnswer && userAnswer !== correctAnswer) {
+                                option.classList.add('incorrect');
+                            }
+                        });
+                        
+                        if (userAnswer === correctAnswer) {
+                            score++;
+                            passed++;
+                        } else {
+                            failed++;
+                        }
+                        
+                        // Get the original letter for the user's answer
+                        const userOptionElement = document.querySelector(`.option[data-question="${index}"][data-option="${userAnswer}"]`);
+                        const userOriginalIndex = userOptionElement ? parseInt(userOptionElement.getAttribute('data-original')) : null;
+                        const userAnswerLetter = userOriginalIndex !== null ? String.fromCharCode(65 + userOriginalIndex) : '?';
+                        const userAnswerText = userOptionElement ? userOptionElement.querySelector('.option-content').textContent : 'Not selected';
+                        
+                        // Create detailed answer element
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        const userAnswerClass = userAnswer === correctAnswer ? 'answer-correct' : 'answer-incorrect';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="${userAnswerClass}">Your answer: ${userAnswerLetter}. ${userAnswerText}</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="origin-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    } else {
+                        // Create detailed answer for unattempted question
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="answer-incorrect">Your answer: Not attempted</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="origin-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    }
+                });
+                
+                // Update score and stats
+                scoreValue.textContent = `${score}/${quizData.length}`;
+                attemptedValue.textContent = attempted;
+                passedValue.textContent = passed;
+                failedValue.textContent = failed;
+                
+                // Show results section and answer section
+                resultsSection.style.display = 'block';
+                answerSection.classList.add('visible');
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Reset button event listener
+            resetBtn.addEventListener('click', function() {
+                userAnswers = Array(quizData.length).fill(null);
+                
+                // Clear all selections
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Hide results section and answer section
+                resultsSection.style.display = 'none';
+                answerSection.classList.remove('visible');
+                
+                // Reset progress bar
+                progressBar.style.width = '0%';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
